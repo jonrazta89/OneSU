@@ -4,7 +4,13 @@ import android.content.Intent
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -47,8 +53,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import me.weishu.kernelsu.ui.theme.AppThemeStyle
+import me.weishu.kernelsu.ui.theme.ColorMode
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -163,15 +173,102 @@ fun SettingPagerOneUi(
             }
 
             item {
+                val dark = uiState.themeMode == 2 || uiState.themeMode == 5 || uiState.themeMode == 6 || ((uiState.themeMode == 0 || uiState.themeMode == 3) && isSystemInDarkTheme())
+                val amoled = uiState.themeMode == 6
+                val currentStyle = AppThemeStyle.fromId(uiState.appThemeStyle)
+                val showTheme = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(true) }
                 OneUiCard {
-                    OneUiListItem(
-                        title = stringResource(R.string.settings_theme),
-                        summary = stringResource(R.string.settings_theme_summary),
-                        icon = Icons.Filled.Palette,
-                        showChevron = true,
-                        onClick = actions.onOpenTheme,
-                    )
-                    OneUiDivider()
+                    Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().clickable { showTheme.value = !showTheme.value },
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            androidx.compose.material3.Icon(
+                                imageVector = Icons.Filled.Palette,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(end = 16.dp).size(22.dp),
+                            )
+                            Column(Modifier.weight(1f)) {
+                                Text("Theme", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+                                Spacer(Modifier.height(2.dp))
+                                Text(
+                                    if (showTheme.value) "Tap to hide theme settings" else "${currentStyle.label} · live preview",
+                                    fontSize = 12.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            Text(
+                                if (showTheme.value) "Close" else "Open",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                        if (showTheme.value) {
+                            Spacer(Modifier.height(12.dp))
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                                AppThemeStyle.entries.forEach { style ->
+                                    val selected = currentStyle == style
+                                    val color = when (style) {
+                                        AppThemeStyle.ONEUI -> androidx.compose.ui.graphics.Color(0xFF387AFF)
+                                        AppThemeStyle.DFROOT -> androidx.compose.ui.graphics.Color(0xFF4EA6FF)
+                                        AppThemeStyle.OCEAN -> androidx.compose.ui.graphics.Color(0xFF00A9C7)
+                                        AppThemeStyle.SUNSET -> androidx.compose.ui.graphics.Color(0xFFFF7A45)
+                                        AppThemeStyle.FOREST -> androidx.compose.ui.graphics.Color(0xFF34B26B)
+                                        AppThemeStyle.VIOLET -> androidx.compose.ui.graphics.Color(0xFF9A7BFF)
+                                        AppThemeStyle.ROSE -> androidx.compose.ui.graphics.Color(0xFFFF5D8A)
+                                        AppThemeStyle.MIDNIGHT -> androidx.compose.ui.graphics.Color(0xFF7AA2FF)
+                                        AppThemeStyle.GOLD -> androidx.compose.ui.graphics.Color(0xFFE0B04A)
+                                        AppThemeStyle.CRIMSON -> androidx.compose.ui.graphics.Color(0xFFD1001F)
+                                    }
+                                    Box(
+                                        modifier = Modifier
+                                            .size(if (selected) 28.dp else 24.dp)
+                                            .background(color, RoundedCornerShape(50))
+                                            .clickable { actions.onSetAppThemeStyle(style.id) },
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        if (selected) {
+                                            Box(Modifier.size(8.dp).background(androidx.compose.ui.graphics.Color.White, RoundedCornerShape(50)))
+                                        }
+                                    }
+                                }
+                            }
+                            Spacer(Modifier.height(14.dp))
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                val bgSelected = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
+                                val bgNormal = MaterialTheme.colorScheme.surfaceContainerLowest
+                                fun modeFor(d: Boolean, a: Boolean) = when { d && a -> 6; d -> 2; else -> 1 }
+
+                                val darkBg = if (dark) bgSelected else bgNormal
+                                val darkFg = if (dark) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                Box(
+                                    modifier = Modifier.weight(1f).background(darkBg, RoundedCornerShape(14.dp)).clickable { actions.onSetColorMode(modeFor(!dark, amoled)) }.padding(vertical = 10.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) { Text("Dark", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = darkFg) }
+
+                                val amoledBg = if (amoled) bgSelected else bgNormal
+                                val amoledFg = when { !dark -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f); amoled -> MaterialTheme.colorScheme.primary; else -> MaterialTheme.colorScheme.onSurfaceVariant }
+                                Box(
+                                    modifier = Modifier.weight(1f).background(amoledBg, RoundedCornerShape(14.dp)).clickable(enabled = dark) { actions.onSetColorMode(if (!amoled) 6 else 2) }.padding(vertical = 10.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) { Text("AMOLED", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = amoledFg) }
+
+                                val monoBg = if (uiState.themeMonochrome) bgSelected else bgNormal
+                                val monoFg = if (uiState.themeMonochrome) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                Box(
+                                    modifier = Modifier.weight(1f).background(monoBg, RoundedCornerShape(14.dp)).clickable { actions.onSetThemeMonochrome(!uiState.themeMonochrome) }.padding(vertical = 10.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) { Text("Mono", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = monoFg) }
+                            }
+                        }
+                    }
+                }
+            }
+
+            item {
+                OneUiCard {
                     OneUiListItem(
                         title = stringResource(R.string.settings_profile_template),
                         summary = stringResource(R.string.settings_profile_template_summary),

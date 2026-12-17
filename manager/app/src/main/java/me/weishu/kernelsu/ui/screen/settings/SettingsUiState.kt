@@ -10,6 +10,8 @@ data class SettingsUiState(
     val keyColor: Int = 0,
     val colorStyle: String = "TonalSpot",
     val colorSpec: String = "SPEC_2025",
+    val appThemeStyle: String = "oneui",
+    val themeMonochrome: Boolean = false,
     val enablePredictiveBack: Boolean = false,
     val enableSwipeDismiss: Boolean = true,
     val pagerInterceptionMode: Int = 1,
@@ -73,4 +75,7 @@ data class SettingsScreenActions(
     val onSetAutoJailbreak: (Boolean) -> Unit,
     val onSetUseSoftReboot: (Boolean) -> Unit,
     val onOpenAbout: () -> Unit,
+    val onSetColorMode: (Int) -> Unit,
+    val onSetAppThemeStyle: (String) -> Unit,
+    val onSetThemeMonochrome: (Boolean) -> Unit,
 )

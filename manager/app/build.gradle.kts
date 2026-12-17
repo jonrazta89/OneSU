@@ -118,6 +118,35 @@ android {
         }
     }
 
+    signingConfigs {
+        create("release") {
+            val keystorePropertiesFile = rootProject.file("../keystore.properties")
+            if (keystorePropertiesFile.exists()) {
+                val props = mutableMapOf<String, String>()
+                keystorePropertiesFile.readLines().forEach { line ->
+                    val trimmed = line.trim()
+                    if (trimmed.isNotEmpty() && !trimmed.startsWith("#")) {
+                        val idx = trimmed.indexOf('=')
+                        if (idx > 0) props[trimmed.substring(0, idx).trim()] = trimmed.substring(idx + 1).trim()
+                    }
+                }
+                storeFile = file(props["storeFile"] ?: "")
+                storePassword = props["storePassword"]
+                keyAlias = props["keyAlias"]
+                keyPassword = props["keyPassword"]
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            val keystorePropertiesFile = rootProject.file("../keystore.properties")
+            if (keystorePropertiesFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
+        }
+    }
+
     externalNativeBuild {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")

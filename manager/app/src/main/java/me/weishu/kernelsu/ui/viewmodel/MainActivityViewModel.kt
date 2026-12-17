@@ -58,6 +58,8 @@ class MainActivityViewModel(
             "key_color",
             "color_style",
             "color_spec",
+            "app_theme_style",
+            "theme_monochrome",
             "page_scale",
             "module_description_max_lines",
             "enable_navigation_badge",

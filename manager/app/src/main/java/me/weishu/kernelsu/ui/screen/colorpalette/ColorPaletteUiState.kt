@@ -2,6 +2,7 @@ package me.weishu.kernelsu.ui.screen.colorpalette
 
 import androidx.compose.runtime.Immutable
 import me.weishu.kernelsu.ui.screen.settings.SettingsUiState
+import me.weishu.kernelsu.ui.theme.AppThemeStyle
 import me.weishu.kernelsu.ui.theme.ColorMode
 
 @Immutable
@@ -10,6 +11,8 @@ data class ColorPaletteUiState(
     val currentColorMode: ColorMode,
     val currentColorStyle: String,
     val currentColorSpec: String,
+    val currentAppThemeStyle: AppThemeStyle,
+    val monochrome: Boolean,
 )
 
 @Immutable
@@ -20,6 +23,8 @@ data class ColorPaletteScreenActions(
     val onSetColorMode: (ColorMode) -> Unit,
     val onSetColorStyle: (String) -> Unit,
     val onSetColorSpec: (String) -> Unit,
+    val onSetAppThemeStyle: (AppThemeStyle) -> Unit,
+    val onSetThemeMonochrome: (Boolean) -> Unit,
     val onSetEnableNavigationBadge: (Boolean) -> Unit,
     val onSetEnablePredictiveBack: (Boolean) -> Unit,
     val onSetEnableSwipeDismiss: (Boolean) -> Unit,

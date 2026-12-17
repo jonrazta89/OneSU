@@ -59,6 +59,14 @@ class SettingsRepositoryImpl : SettingsRepository {
         get() = prefs.getString("color_spec", "SPEC_2025") ?: "SPEC_2025"
         set(value) = prefs.edit { putString("color_spec", value) }
 
+    override var appThemeStyle: String
+        get() = prefs.getString("app_theme_style", "oneui") ?: "oneui"
+        set(value) = prefs.edit { putString("app_theme_style", value) }
+
+    override var themeMonochrome: Boolean
+        get() = prefs.getBoolean("theme_monochrome", false)
+        set(value) = prefs.edit { putBoolean("theme_monochrome", value) }
+
     override var enablePredictiveBack: Boolean
         get() = prefs.getBoolean("enable_predictive_back", false)
         set(value) = prefs.edit { putBoolean("enable_predictive_back", value) }

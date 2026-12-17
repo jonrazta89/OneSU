@@ -56,6 +56,9 @@ fun SettingPager(
         onSetAutoJailbreak = viewModel::setAutoJailbreak,
         onSetUseSoftReboot = viewModel::setUseSoftReboot,
         onOpenAbout = { navigator.push(Route.About) },
+        onSetColorMode = viewModel::setThemeMode,
+        onSetAppThemeStyle = { id -> viewModel.setAppThemeStyle(me.weishu.kernelsu.ui.theme.AppThemeStyle.fromId(id)) },
+        onSetThemeMonochrome = viewModel::setThemeMonochrome,
     )
 
     SettingPagerOneUi(uiState, actions, bottomInnerPadding)

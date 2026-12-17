@@ -26,11 +26,34 @@ enum class ColorMode(val value: Int) {
     val isMonet: Boolean get() = value >= 3
 }
 
+// Ported from BootDroid (com.boot.droid/Theme.kt).
+enum class AppThemeStyle(val id: String, val label: String) {
+    ONEUI("oneui", "OneUI"),
+    DFROOT("dfroot", "DFRoot"),
+    OCEAN("ocean", "Ocean"),
+    SUNSET("sunset", "Sunset"),
+    FOREST("forest", "Forest"),
+    VIOLET("violet", "Violet"),
+    ROSE("rose", "Rose"),
+    MIDNIGHT("midnight", "Midnight"),
+    GOLD("gold", "Gold"),
+    CRIMSON("crimson", "Crimson");
+
+    companion object {
+        fun fromId(id: String?): AppThemeStyle = when (id) {
+            "default" -> ONEUI
+            else -> entries.find { it.id == id } ?: ONEUI
+        }
+    }
+}
+
 data class AppSettings(
     val colorMode: ColorMode,
     val keyColor: Int,
     val colorStyle: String,
     val colorSpec: String,
+    val appThemeStyle: AppThemeStyle = AppThemeStyle.ONEUI,
+    val monochrome: Boolean = false,
 )
 
 object ThemeController {
@@ -41,6 +64,8 @@ object ThemeController {
             keyColor = repo.keyColor,
             colorStyle = repo.colorStyle,
             colorSpec = repo.colorSpec,
+            appThemeStyle = AppThemeStyle.fromId(repo.appThemeStyle),
+            monochrome = repo.themeMonochrome,
         )
     }
 }

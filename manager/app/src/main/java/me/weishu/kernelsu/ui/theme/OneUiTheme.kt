@@ -14,71 +14,124 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
-val OneUiLightColorScheme = lightColorScheme(
-    primary = Color(0xFF387AFF),
-    onPrimary = Color.White,
-    primaryContainer = Color(0xFFDCE7FF),
-    onPrimaryContainer = Color(0xFF0A2A66),
-    secondary = Color(0xFF11A85F),
-    onSecondary = Color.White,
-    secondaryContainer = Color(0xFFD6F5E5),
-    onSecondaryContainer = Color(0xFF063A1F),
-    tertiary = Color(0xFF00729B),
-    onTertiary = Color.White,
-    tertiaryContainer = Color(0xFFD0ECFA),
-    onTertiaryContainer = Color(0xFF003549),
-    error = Color(0xFFD93E36),
-    onError = Color.White,
-    errorContainer = Color(0xFFFFDAD6),
-    onErrorContainer = Color(0xFF410002),
-    background = Color(0xFFF3F3F5),
-    onBackground = Color(0xFF010102),
-    surface = Color(0xFFF3F3F5),
-    onSurface = Color(0xFF010102),
-    surfaceVariant = Color(0xFFE9E9EC),
-    onSurfaceVariant = Color(0xFF636368),
-    outline = Color(0xFFB7B7BB),
-    outlineVariant = Color(0xFFCCCCCE),
-    surfaceContainerLowest = Color(0xFFFCFCFF),
-    surfaceContainerLow = Color(0xFFF3F3F5),
-    surfaceContainer = Color(0xFFE9E9EC),
-    surfaceContainerHigh = Color(0xFFE4E4E7),
-    surfaceContainerHighest = Color(0xFFCCCCCE),
+// Ported from BootDroid (com.boot.droid/Theme.kt).
+private data class BootDroidSpec(
+    val accent: Color,
+    val bgDark: Color,
+    val surfaceDark: Color,
+    val surfaceHighDark: Color,
+    val bgLight: Color,
+    val surfaceLight: Color,
+    val surfaceHighLight: Color,
 )
 
-val OneUiDarkColorScheme = darkColorScheme(
-    primary = Color(0xFF387AFF),
-    onPrimary = Color.White,
-    primaryContainer = Color(0xFF2E65D4),
-    onPrimaryContainer = Color(0xFFE3ECFF),
-    secondary = Color(0xFF11A85F),
-    onSecondary = Color.White,
-    secondaryContainer = Color(0xFF0E4528),
-    onSecondaryContainer = Color(0xFFA7F3C9),
-    tertiary = Color(0xFF6CCDF2),
-    onTertiary = Color(0xFF003549),
-    tertiaryContainer = Color(0xFF0A4D68),
-    onTertiaryContainer = Color(0xFFD0ECFA),
-    error = Color(0xFFD93E36),
-    onError = Color.White,
-    errorContainer = Color(0xFF691815),
-    onErrorContainer = Color(0xFFFFDAD6),
-    background = Color(0xFF1A1A1C),
-    onBackground = Color(0xFFF3F3F5),
-    surface = Color(0xFF1A1A1C),
-    onSurface = Color(0xFFF3F3F5),
-    surfaceVariant = Color(0xFF3A3A3D),
-    onSurfaceVariant = Color(0xFFA3A3A7),
-    outline = Color(0xFF7A7A7E),
-    outlineVariant = Color(0xFF4A4A4D),
-    surfaceContainerLowest = Color(0xFF141416),
-    surfaceContainerLow = Color(0xFF1F1F22),
-    surfaceContainer = Color(0xFF2A2A2D),
-    surfaceContainerHigh = Color(0xFF353538),
-    surfaceContainerHighest = Color(0xFF404043),
-    surfaceDim = Color(0xFF121214),
-    surfaceBright = Color(0xFF3A3A3D),
-)
+private fun spec(style: AppThemeStyle): BootDroidSpec = when (style) {
+    AppThemeStyle.ONEUI -> BootDroidSpec(Color(0xFF387AFF), Color(0xFF1A1A1C), Color(0xFF141416), Color(0xFF2A2A2D), Color(0xFFF3F3F5), Color(0xFFFCFCFF), Color(0xFFE9E9EC))
+    AppThemeStyle.DFROOT -> BootDroidSpec(Color(0xFF4EA6FF), Color(0xFF10141A), Color(0xFF171D26), Color(0xFF232C38), Color(0xFFF8FAFC), Color(0xFFFFFFFF), Color(0xFFE8EEF6))
+    AppThemeStyle.OCEAN -> BootDroidSpec(Color(0xFF00A9C7), Color(0xFF09161C), Color(0xFF0F2028), Color(0xFF18313B), Color(0xFFF1FAFC), Color(0xFFFFFFFF), Color(0xFFDDF1F6))
+    AppThemeStyle.SUNSET -> BootDroidSpec(Color(0xFFFF7A45), Color(0xFF1A1210), Color(0xFF241816), Color(0xFF33211D), Color(0xFFFFF7F4), Color(0xFFFFFFFF), Color(0xFFFBE7DF))
+    AppThemeStyle.FOREST -> BootDroidSpec(Color(0xFF34B26B), Color(0xFF0E1712), Color(0xFF15211A), Color(0xFF1E3026), Color(0xFFF3FAF6), Color(0xFFFFFFFF), Color(0xFFE2F1E8))
+    AppThemeStyle.VIOLET -> BootDroidSpec(Color(0xFF9A7BFF), Color(0xFF14121B), Color(0xFF1C1927), Color(0xFF282337), Color(0xFFF8F6FF), Color(0xFFFFFFFF), Color(0xFFEAE6F8))
+    AppThemeStyle.ROSE -> BootDroidSpec(Color(0xFFFF5D8A), Color(0xFF1A1216), Color(0xFF24181E), Color(0xFF34222B), Color(0xFFFFF6F8), Color(0xFFFFFFFF), Color(0xFFF8E5EB))
+    AppThemeStyle.MIDNIGHT -> BootDroidSpec(Color(0xFF7AA2FF), Color(0xFF0B1020), Color(0xFF121A2E), Color(0xFF1B2742), Color(0xFFF5F7FF), Color(0xFFFFFFFF), Color(0xFFE4E9F8))
+    AppThemeStyle.GOLD -> BootDroidSpec(Color(0xFFE0B04A), Color(0xFF18140D), Color(0xFF221D13), Color(0xFF312A1A), Color(0xFFFFFBF0), Color(0xFFFFFFFF), Color(0xFFF5ECD2))
+    AppThemeStyle.CRIMSON -> BootDroidSpec(Color(0xFFD1001F), Color(0xFF1A1012), Color(0xFF241416), Color(0xFF341C20), Color(0xFFFFF6F7), Color(0xFFFFFFFF), Color(0xFFF8E6E9))
+}
+
+private fun schemeFor(
+    dark: Boolean,
+    amoled: Boolean,
+    accent: Color,
+    s: BootDroidSpec,
+): ColorScheme {
+    val bg = when {
+        amoled && dark -> Color(0xFF000000)
+        dark -> s.bgDark
+        else -> s.bgLight
+    }
+    val surface = when {
+        amoled && dark -> Color(0xFF0A0A0A)
+        dark -> s.surfaceDark
+        else -> s.surfaceLight
+    }
+    val surfaceHigh = when {
+        amoled && dark -> Color(0xFF161616)
+        dark -> s.surfaceHighDark
+        else -> s.surfaceHighLight
+    }
+    val onBg = if (dark) Color(0xFFF3F3F5) else Color(0xFF010102)
+    val onSurfaceVariant = if (dark) Color(0xFFA3A3A7) else Color(0xFF636368)
+    val outline = if (dark) Color(0xFF7A7A7E) else Color(0xFFB7B7BB)
+    val outlineVariant = if (dark) Color(0xFF4A4A4D) else Color(0xFFCCCCCE)
+
+    return if (dark) {
+        darkColorScheme(
+            primary = accent,
+            onPrimary = Color.White,
+            primaryContainer = surfaceHigh,
+            onPrimaryContainer = accent,
+            secondary = accent,
+            onSecondary = Color.White,
+            secondaryContainer = surfaceHigh,
+            onSecondaryContainer = onBg,
+            tertiary = accent,
+            onTertiary = Color.White,
+            tertiaryContainer = surfaceHigh,
+            onTertiaryContainer = onBg,
+            error = Color(0xFFD93E36),
+            onError = Color.White,
+            errorContainer = Color(0xFF691815),
+            onErrorContainer = Color(0xFFFFDAD6),
+            background = bg,
+            onBackground = onBg,
+            surface = bg,
+            onSurface = onBg,
+            surfaceVariant = surfaceHigh,
+            onSurfaceVariant = onSurfaceVariant,
+            outline = outline,
+            outlineVariant = outlineVariant,
+            surfaceContainerLowest = surface,
+            surfaceContainerLow = surface,
+            surfaceContainer = surfaceHigh,
+            surfaceContainerHigh = surfaceHigh,
+            surfaceContainerHighest = Color(0xFF404043),
+            surfaceDim = surface,
+            surfaceBright = surfaceHigh,
+        )
+    } else {
+        lightColorScheme(
+            primary = accent,
+            onPrimary = Color.White,
+            primaryContainer = surfaceHigh,
+            onPrimaryContainer = accent,
+            secondary = accent,
+            onSecondary = Color.White,
+            secondaryContainer = surfaceHigh,
+            onSecondaryContainer = Color(0xFF1A1A1A),
+            tertiary = accent,
+            onTertiary = Color.White,
+            tertiaryContainer = surfaceHigh,
+            onTertiaryContainer = Color(0xFF1A1A1A),
+            error = Color(0xFFD93E36),
+            onError = Color.White,
+            errorContainer = Color(0xFFFFDAD6),
+            onErrorContainer = Color(0xFF410002),
+            background = bg,
+            onBackground = onBg,
+            surface = bg,
+            onSurface = onBg,
+            surfaceVariant = surfaceHigh,
+            onSurfaceVariant = onSurfaceVariant,
+            outline = outline,
+            outlineVariant = outlineVariant,
+            surfaceContainerLowest = surface,
+            surfaceContainerLow = bg,
+            surfaceContainer = surfaceHigh,
+            surfaceContainerHigh = surfaceHigh,
+            surfaceContainerHighest = Color(0xFFCCCCCE),
+        )
+    }
+}
 
 @Composable
 fun OneUiKernelSUTheme(
@@ -87,19 +140,15 @@ fun OneUiKernelSUTheme(
     content: @Composable () -> Unit
 ) {
     val systemDark = isSystemInDarkTheme()
-    val darkTheme = appSettings.colorMode.isDark || (appSettings.colorMode.isSystem && systemDark)
-    val pureBlack = appSettings.colorMode.isAmoled
-
-    val baseScheme: ColorScheme = if (darkTheme) OneUiDarkColorScheme else OneUiLightColorScheme
-    val colorScheme = if (darkTheme && pureBlack) {
-        baseScheme.copy(
-            background = Color.Black,
-            surface = Color.Black,
-            surfaceDim = Color.Black,
-        )
+    val dark = appSettings.colorMode.isDark || (appSettings.colorMode.isSystem && systemDark)
+    val amoled = appSettings.colorMode.isAmoled
+    val s = spec(appSettings.appThemeStyle)
+    val accent = if (appSettings.monochrome) {
+        if (dark) Color(0xFFDADADA) else Color(0xFF444444)
     } else {
-        baseScheme
+        s.accent
     }
+    val colorScheme = schemeFor(dark = dark, amoled = amoled, accent = accent, s = s)
 
     val view = LocalView.current
     if (!view.isInEditMode) {
@@ -113,8 +162,8 @@ fun OneUiKernelSUTheme(
             if (activity != null) {
                 try {
                     val insetsController = WindowCompat.getInsetsController(activity.window, view)
-                    insetsController.isAppearanceLightStatusBars = !darkTheme
-                    insetsController.isAppearanceLightNavigationBars = !darkTheme
+                    insetsController.isAppearanceLightStatusBars = !dark
+                    insetsController.isAppearanceLightNavigationBars = !dark
                 } catch (_: Throwable) {}
             }
         }

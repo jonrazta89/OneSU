@@ -9,3 +9,8 @@ __pycache__
 /dist
 /repack-config.json
 /userspace/ksud/.lkm_image_bootstrap.o
+
+# local signing
+keystore.properties
+*.jks
+*.keystore
